@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gym Membership</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      animation: fadeIn 1s ease-in;
+    }
+    header {
+      background: #1a1a1a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?auto=format&fit=crop&w=1200&q=80') center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2rem;
+      font-weight: bold;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+      animation: slideDown 1s ease-out;
+    }
+    .section {
+      padding: 30px;
+      text-align: center;
+    }
+    .plans {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .plan {
+      background: white;
+      padding: 20px;
+      width: 250px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .plan h3 {
+      margin-top: 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #1a1a1a;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    footer {
+      background: #1a1a1a;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD"></script>
+</head>
+<body>
+  <header>Elite Fitness Gym</header>
+
+  <div class="hero">Transform Your Body. Join Today.</div>
+
+  <div class="section">
+    <h2>Membership Plans</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Basic</h3>
+        <p>Access to all gym equipment.</p>
+        <p><strong>$20 / month</strong></p>
+        <div id="paypal-button-container-PLAN"></div>
+        <script>
+          paypal.Buttons({
+            createOrder: function(data, actions) {
+              return actions.order.create({
+                purchase_units: [{ amount: { value: '20.00' } }]
+              });
+            },
+            onApprove: function(data, actions) {
+              return actions.order.capture().then(function(details) {
+                alert('Payment completed!');
+              });
+            }
+          }).render('#paypal-button-container-PLAN');
+        </script>
+      </div>
+      <div class="plan">
+        <h3>Standard</h3>
+        <p>Gym equipment + group sessions.</p>
+        <p><strong>$35 / month</strong></p>
+        <div id="paypal-button-container-PLAN"></div>
+        <script>
+          paypal.Buttons({
+            createOrder: function(data, actions) {
+              return actions.order.create({
+                purchase_units: [{ amount: { value: '20.00' } }]
+              });
+            },
+            onApprove: function(data, actions) {
+              return actions.order.capture().then(function(details) {
+                alert('Payment completed!');
+              });
+            }
+          }).render('#paypal-button-container-PLAN');
+        </script>
+      </div>
+      <div class="plan">
+        <h3>Premium</h3>
+        <p>All perks + personal trainer.</p>
+        <p><strong>$60 / month</strong></p>
+        <div id="paypal-button-container-PLAN"></div>
+        <script>
+          paypal.Buttons({
+            createOrder: function(data, actions) {
+              return actions.order.create({
+                purchase_units: [{ amount: { value: '20.00' } }]
+              });
+            },
+            onApprove: function(data, actions) {
+              return actions.order.capture().then(function(details) {
+                alert('Payment completed!');
+              });
+            }
+          }).render('#paypal-button-container-PLAN');
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Elite Fitness Gym — All rights reserved.
+  </footer>
+</body>
+</html>
